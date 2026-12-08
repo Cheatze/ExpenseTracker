@@ -13,7 +13,7 @@ Composition API only (`<script setup lang="ts">`); TS for all logic; no `any`, n
 | description | string | required, trimmed 1-100 chars |
 | amount | number | required, >0, ≤1,000,000, max 2 decimals |
 | category | Category | required enum |
-| date | string | required ISO `YYYY-MM-DD` |
+| date | string | required `DD-MM-YYYY` |
 
 ## TypeScript Types (`src/types/expense.ts`)
 ```ts
@@ -37,7 +37,7 @@ interface ExpenseFilters { category: Category | 'All'; sortField: SortField; sor
 | composables/useLocalStorage.ts | Safe load/save (try/catch) |
 
 ## Validation
-description required/trimmed 1-100; amount required finite >0 ≤1,000,000 max 2 decimals; category valid enum; date required valid ISO; validate on submit + blur, block save, inline errors.
+description required/trimmed 1-100; amount required finite >0 ≤1,000,000 max 2 decimals; category valid enum; date required valid `DD-MM-YYYY`; validate on submit + blur, block save, inline errors.
 
 ## Edge Cases
 No expenses → empty state, total/breakdown 0. No filter match → distinct "no matches" message. localStorage missing/corrupt/quota/blocked → try/catch, fallback `[]`, warn, keep app usable. Negative/zero/NaN/Infinity amount rejected. Edit/delete unknown id → no-op guard. Invalid stored records discarded on load.
