@@ -66,6 +66,7 @@ function requestEdit(): void {
           ref="cancelButton"
           type="button"
           class="button button--ghost"
+          :aria-label="`Cancel delete of ${expense.description}`"
           @click="cancelConfirm"
         >
           Cancel
@@ -177,6 +178,10 @@ function requestEdit(): void {
   background: var(--color-bg);
 }
 
+.button--ghost:active {
+  background: var(--color-border);
+}
+
 .button--destructive {
   color: var(--color-danger);
 }
@@ -185,6 +190,15 @@ function requestEdit(): void {
   color: var(--color-accent-contrast);
   background: var(--color-danger);
   border: 1px solid var(--color-danger);
+}
+
+.button--danger:hover {
+  background: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
+}
+
+.button--danger:active {
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.2);
 }
 
 @media (max-width: 600px) {

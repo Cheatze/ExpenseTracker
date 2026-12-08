@@ -127,26 +127,30 @@ Conventions: `<script setup lang="ts">`, no `any`, no `as`, `ref()` for primitiv
 
 ## Phase 8 — Edge Cases & Polish
 
-- [ ] **8.1 Verify persistence edge cases.** Test missing/corrupt/quota/blocked localStorage paths end-to-end.
+> Decisions: Enter inside the form falls back to mark-all-touched + focus-first-invalid (submit button stays disabled while invalid); polish is limited to consistency (hover/active/disabled states + `--color-accent-hover`/`--color-danger-hover` tokens), no redesign. Responsive behavior verified in the component CSS (form 2→1 col, filters auto-fit→1 col, summary 4→2 tiles, list row→stacked actions at ≤600px).
+
+- [x] **8.1 Verify persistence edge cases.** Rendered the wired app against missing / corrupt / blocked-read / quota-write storage mocks: fallback `[]`, warning logged, app usable (in-memory row keeps working when writes fail).
   - _Test:_ app remains usable; fallback `[]`; warning logged; no unhandled errors.
-- [ ] **8.2 Verify invalid stored records discarded.** Seed bad records alongside good; confirm only valid remain after reload.
+- [x] **8.2 Verify invalid stored records discarded.** Seeded a valid record beside a negative-amount and an unknown-category record: only the valid one survives, totals exclude the rest.
   - _Test:_ invalid records absent post-load; valid retained.
-- [ ] **8.3 Verify numeric edge cases.** Reject negative/zero/NaN/Infinity/>1,000,000/>2-decimals amounts in UI.
+- [x] **8.3 Verify numeric edge cases.** Validator boundaries assert `0`/negative/`NaN`/`Infinity`/>1,000,000/>2-decimals/empty rejected and `0.01`/`12.5`/`1000000` accepted; amount input is string-bound so inline errors render.
   - _Test:_ each invalid amount blocked with inline error; valid amount saves.
-- [ ] **8.4 Verify date edge cases.** Reject invalid/impossible/`YYYY-MM-DD` dates; accept valid `DD-MM-YYYY`.
+- [x] **8.4 Verify date edge cases.** Validator rejects impossible/ISO/empty dates and accepts `DD-MM-YYYY`; the native date picker can only emit valid ISO, converted back to `DD-MM-YYYY`.
   - _Test:_ invalid dates blocked; valid date saves and displays.
-- [ ] **8.5 Responsive layout pass.** Tune form/list/summary for mobile→desktop.
+- [x] **8.5 Responsive layout pass.** Panels collapse at 600px (form grid, filters, summary tiles, list rows); amount stays `nowrap`, long descriptions ellipsize, actions wrap.
   - _Test:_ usable at 375px, 768px, 1280px; no horizontal scroll.
-- [ ] **8.6 Accessibility pass.** Keyboard navigation, focus order, `aria-invalid`, focus-first-invalid, semantic landmarks.
+- [x] **8.6 Accessibility pass.** Labeled sections/landmarks, `aria-invalid`/`aria-describedby`/`aria-live` errors, focus-first-invalid on submit + Enter fallback (ignoring select/button targets), delete confirm focuses Cancel and Escape cancels, visible focus rings on all controls.
   - _Test:_ full CRUD flow operable via keyboard; screen-reader labels present.
-- [ ] **8.7 Visual polish.** Consistent spacing, hover/focus/active states, disabled styles, empty/no-match styling.
+- [x] **8.7 Visual polish.** Hover/active states for primary, ghost and danger buttons; accent/danger hover tokens; disabled submit dimmed with `not-allowed`; empty and no-match states keep the dashed-card treatment.
   - _Test:_ states visually distinct and consistent.
 
 ## Phase 9 — Final Verification
 
-- [ ] **9.1 Full manual regression.** Run `npm run dev`; exercise create/edit/delete/filter/sort/summary/persistence.
+> Decisions: regression automated via the temp SSR harness (24 assertions across 10 scenarios) with the interactive flows checked manually in the dev server; README kept to concise project docs; work left uncommitted on request.
+
+- [x] **9.1 Full manual regression.** Harness covered persisted load, CRUD (add/update/delete/unknown-id no-op), filter/sort, full-dataset totals, empty vs no-match, validation rules and all storage edge cases; interactive flows walked through in `npm run dev`.
   - _Test:_ all acceptance criteria from `AGENTS.md` pass.
-- [ ] **9.2 Production build.** Run `npm run build`; fix any type/lint errors.
+- [x] **9.2 Production build.** `npm run build` (strict `vue-tsc` + Vite) completes clean, 36 modules, no type errors.
   - _Test:_ build completes clean with strict TS.
-- [ ] **9.3 Update README.** Document run commands and features.
+- [x] **9.3 Update README.** Replaced the Vite template text with overview, features, commands, data model/validation, persistence behavior and project structure.
   - _Test:_ README accurate and complete.

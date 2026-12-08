@@ -106,6 +106,20 @@ function handleAmountInput(event: Event): void {
   form.amount = target.value
 }
 
+function handleEnterKey(event: KeyboardEvent): void {
+  const target = event.target
+  if (
+    target instanceof HTMLSelectElement ||
+    target instanceof HTMLButtonElement
+  ) {
+    return
+  }
+  if (isValid.value) {
+    return
+  }
+  handleSubmit()
+}
+
 function focusField(field: FieldName): void {
   if (field === 'description') {
     descriptionInput.value?.focus()
@@ -191,7 +205,12 @@ watch(
       {{ isEditing ? 'Edit expense' : 'Add expense' }}
     </h2>
 
-    <form class="form" novalidate @submit.prevent="handleSubmit">
+    <form
+      class="form"
+      novalidate
+      @submit.prevent="handleSubmit"
+      @keydown.enter="handleEnterKey"
+    >
       <div class="form-grid">
         <div class="field field--wide">
           <label class="field-label" for="expense-description">
@@ -415,6 +434,15 @@ watch(
   border: 1px solid var(--color-accent);
 }
 
+.button--primary:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.button--primary:active:not(:disabled) {
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.2);
+}
+
 .button--primary:disabled {
   cursor: not-allowed;
   opacity: 0.55;
@@ -428,6 +456,10 @@ watch(
 
 .button--ghost:hover {
   background: var(--color-bg);
+}
+
+.button--ghost:active {
+  background: var(--color-border);
 }
 
 @media (max-width: 600px) {

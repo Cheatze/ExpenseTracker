@@ -100,4 +100,13 @@ const emit = defineEmits<{
   background: var(--color-accent);
   border: 1px solid var(--color-accent);
 }
+
+.button--primary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.button--primary:active {
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.2);
+}
 </style>
